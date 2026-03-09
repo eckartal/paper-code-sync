@@ -1,0 +1,17 @@
+{
+  "name": "@paper-sync/dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "echo 'dashboard is static'",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "echo 'dashboard has no TypeScript build'",
+    "lint": "echo 'dashboard has no lint step'"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.8"
+  }
+}

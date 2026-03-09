@@ -1,0 +1,25 @@
+{
+  "name": "@paper-sync/runner",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/cli.js",
+  "types": "dist/cli.d.ts",
+  "bin": {
+    "paper-sync": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@paper-sync/adapters": "0.1.0",
+    "@paper-sync/contracts": "0.1.0",
+    "@paper-sync/core": "0.1.0",
+    "@paper-sync/gitops": "0.1.0",
+    "@paper-sync/policy": "0.1.0",
+    "commander": "^13.1.0"
+  }
+}

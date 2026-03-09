@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paper Code Sync Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="panel">
+        <h1>Paper Code Sync</h1>
+        <p>Control-plane dashboard for projects, policy, runs, and drift.</p>
+      </header>
+
+      <section class="panel controls">
+        <label>
+          API Base URL
+          <input id="apiBase" type="text" placeholder="http://127.0.0.1:4200" />
+        </label>
+        <label>
+          Project
+          <select id="projectSelect"></select>
+        </label>
+        <div class="actions">
+          <button id="reloadProjects">Reload Projects</button>
+          <button id="refreshData">Refresh Data</button>
+        </div>
+        <p id="status" class="status"></p>
+      </section>
+
+      <section class="panel split">
+        <div>
+          <h2>Create Project</h2>
+          <label>Name <input id="newProjectName" type="text" placeholder="Decision Clarity" /></label>
+          <label>Repo Path <input id="newRepoPath" type="text" placeholder="/Users/you/app" /></label>
+          <label>Frameworks (comma) <input id="newFrameworks" type="text" placeholder="swiftui,react" /></label>
+          <label>Workspace ID <input id="newWorkspace" type="text" placeholder="ws_1" /></label>
+          <label>File ID <input id="newFile" type="text" placeholder="file_1" /></label>
+          <label>Page ID <input id="newPage" type="text" placeholder="page_1" /></label>
+          <label>Default Branch <input id="newBranch" type="text" value="main" /></label>
+          <button id="createProject">Create</button>
+        </div>
+        <div>
+          <h2>Policy</h2>
+          <label>Min Confidence <input id="policyMinConfidence" type="number" min="0" max="1" step="0.01" /></label>
+          <label>Blocked Paths (comma) <input id="policyBlockedPaths" type="text" placeholder="ios/AppDelegate.swift" /></label>
+          <label class="checkbox">
+            <input id="policyRequireVerification" type="checkbox" />
+            Require verification before apply
+          </label>
+          <label class="checkbox">
+            <input id="policyNoMainWrites" type="checkbox" />
+            Disallow direct writes to main
+          </label>
+          <button id="savePolicy">Save Policy</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Summary</h2>
+        <div id="summaryCards" class="cards"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Sync Runs</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Direction</th>
+              <th>Status</th>
+              <th>Changes</th>
+              <th>Created By</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="runsTable"></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>Drift Issues</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Type</th>
+              <th>Severity</th>
+              <th>Description</th>
+              <th>Resolved</th>
+            </tr>
+          </thead>
+          <tbody id="driftTable"></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "@paper-sync/control-plane",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@paper-sync/adapters": "0.1.0",
+    "@paper-sync/audit": "0.1.0",
+    "@paper-sync/contracts": "0.1.0",
+    "@paper-sync/core": "0.1.0",
+    "@paper-sync/policy": "0.1.0",
+    "@paper-sync/storage": "0.1.0",
+    "fastify": "^5.2.1",
+    "zod": "^3.24.2"
+  }
+}
